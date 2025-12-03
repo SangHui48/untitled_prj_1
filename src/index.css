@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* 딥 네이비/블루 기반 - 눈에 편안한 색상 */
+    --background: 210 25% 97%;
+    --foreground: 215 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 15%;
+
+    /* 메인 네이비 */
+    --primary: 215 60% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* 소프트 블루그레이 */
+    --secondary: 210 20% 92%;
+    --secondary-foreground: 215 30% 25%;
+
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    /* 부드러운 틸/블루 액센트 */
+    --accent: 195 65% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 성공 - 부드러운 그린 */
+    --success: 145 50% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* 경고 - 부드러운 앰버 */
+    --warning: 35 85% 55%;
+    --warning-foreground: 35 90% 15%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 215 60% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 215 35% 22%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 195 65% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 30%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 30% 28%;
+    --sidebar-ring: 195 65% 55%;
+  }
+
+  .dark {
+    --background: 215 35% 12%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 30% 16%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 30% 16%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 195 65% 55%;
+    --primary-foreground: 215 35% 12%;
+
+    --secondary: 215 25% 22%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 25% 20%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 195 55% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 45% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 80% 50%;
+    --warning-foreground: 35 90% 10%;
+
+    --border: 215 25% 25%;
+    --input: 215 25% 25%;
+    --ring: 195 65% 55%;
+
+    --sidebar-background: 215 40% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 195 65% 55%;
+    --sidebar-primary-foreground: 215 35% 10%;
+    --sidebar-accent: 215 35% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 215 30% 18%;
+    --sidebar-ring: 195 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  /* 큰 터치 영역을 위한 기본 설정 */
+  button, a, input, select, textarea {
+    @apply min-h-[44px];
+  }
+}
+
+@layer components {
+  /* 큰 액션 버튼 스타일 */
+  .btn-action {
+    @apply flex items-center justify-center gap-3 px-6 py-4 text-lg font-semibold rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  /* 카드 호버 효과 */
+  .card-interactive {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  /* 상태 뱃지 */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full;
+  }
+
+  /* 모바일 최적화 그리드 */
+  .grid-mobile {
+    @apply grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
+  }
+}
+
+@layer utilities {
+  /* 애니메이션 */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
